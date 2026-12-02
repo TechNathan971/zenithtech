@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(254) NOT NULL,
+  topic VARCHAR(160) NOT NULL,
+  message TEXT NOT NULL,
+  locale VARCHAR(5) NOT NULL DEFAULT 'en',
+  emailed TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_contact_created (created_at)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS subscribers (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(254) NOT NULL,
+  token CHAR(48) NOT NULL,
+  locale VARCHAR(5) NOT NULL DEFAULT 'en',
+  subscribed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  unsubscribed_at TIMESTAMP NULL DEFAULT NULL,
+  UNIQUE KEY uq_subscribers_email (email),
+  UNIQUE KEY uq_subscribers_token (token)
+) CHARACTER SET utf8mb4;
