@@ -1,4 +1,4 @@
-import { ProjectStoryPage } from "@/pages/ProjectStoryPage";
+import { ProjectStoryPage } from "@/components/pages/ProjectStoryPage";
 
 export default function SenvatoPage() {
   return <ProjectStoryPage slug="senvato" />;
