@@ -3,9 +3,9 @@ services:
     image: mysql:8.4
     container_name: zenithtech-db
     environment:
-      MYSQL_DATABASE: ${DB_NAME}
-      MYSQL_USER: ${DB_USER}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: zenithtech
+      MYSQL_USER: zenithuser
+      MYSQL_PASSWORD: ZenithTech@2026
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
     ports:
       - "127.0.0.1:3306:3306"
