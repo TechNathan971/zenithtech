@@ -85,7 +85,7 @@ export function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
         </ul>
         <div className="mt-6 grid gap-3 pb-10">
           <Button href="/sign-in" variant="secondary" size="lg" onClick={onNavigate}>
-            {t(["Sign in", "Se connecter"])}
+            {t(["Admin", "Admin"])}
           </Button>
           <Button href="/contact" size="lg" arrow onClick={onNavigate}>
             {t(["Contact me", "Me contacter"])}

@@ -37,7 +37,7 @@ export function Footer() {
       title: ["About and contact", "À propos et contact"],
       items: [
         ...itemsOf(nav, ["resources"]),
-        { label: t(["Sign in", "Se connecter"]), href: "/sign-in" },
+        { label: t(["Admin", "Admin"]), href: "/sign-in" },
       ],
     },
   ];

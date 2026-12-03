@@ -216,7 +216,7 @@ export function Header() {
 
         <div className="flex items-center gap-2" onPointerEnter={handleOtherEnter}>
           <Button href="/sign-in" variant="secondary" className="hidden sm:inline-flex">
-            {t(["Sign in", "Se connecter"])}
+            {t(["Admin", "Admin"])}
           </Button>
           <Button href="/contact" arrow className="hidden sm:inline-flex">
             {t(["Contact me", "Me contacter"])}

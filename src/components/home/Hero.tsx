@@ -1,6 +1,7 @@
 import { GitBranch } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { profile } from "@/data/profile";
 import { useI18n } from "@/hooks/useI18n";
 import { HeroWave } from "./HeroWave";
 import { LiveStatus } from "./LiveStatus";
@@ -48,10 +49,15 @@ export function Hero() {
           <Button href="/get-started" size="lg" arrow>
             {t(["Get started", "Commencer"])}
           </Button>
-          <Button href="/sign-in" size="lg" variant="secondary">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonStyles({ size: "lg", variant: "secondary" })}
+          >
             <GitBranch aria-hidden className="size-4" />
-            {t(["Continue with GitHub", "Continuer avec GitHub"])}
-          </Button>
+            {t(["See my GitHub", "Voir mon GitHub"])}
+          </a>
         </div>
       </Container>
     </section>
