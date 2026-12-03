@@ -334,7 +334,7 @@ const mainNavSource: EntrySource[] = [
 
 /** Links used outside the menus (buttons, ticker, topic tiles). */
 const extraRoutes: ItemSource[] = [
-  link(["Sign in", "Se connecter"], "/sign-in"),
+  link(["Admin", "Admin"], "/sign-in"),
   link(["Contact me", "Me contacter"], "/contact"),
   link(["Get started", "Commencer"], "/get-started"),
   ...heroLogos.map((logo) =>
