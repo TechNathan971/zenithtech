@@ -3,11 +3,12 @@ import type { FormEvent } from "react";
 import { buttonStyles } from "@/components/ui/Button";
 import { useI18n } from "@/hooks/useI18n";
 
-type Status = "idle" | "sending" | "done" | "error";
+type Status = "idle" | "sending" | "done" | "invalid" | "busy" | "error";
 
 export function NewsletterForm() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
   const onSubmit = async (e: FormEvent) => {
@@ -18,16 +19,25 @@ export function NewsletterForm() {
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, website, locale }),
       });
-      setStatus(response.ok ? "done" : "error");
+      if (response.ok) {
+        setStatus("done");
+        setEmail("");
+      } else if (response.status === 400) {
+        setStatus("invalid");
+      } else if (response.status === 429) {
+        setStatus("busy");
+      } else {
+        setStatus("error");
+      }
     } catch {
       setStatus("error");
     }
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form onSubmit={onSubmit} noValidate className="relative">
       <label htmlFor="newsletter-email" className="block text-sm font-medium text-ink-950">
         {t(["Get notes from the field", "Recevez des notes du terrain"])}
       </label>
@@ -52,17 +62,44 @@ export function NewsletterForm() {
           {t(["Continue", "Continuer"])}
         </button>
       </div>
+
+      {/* Hidden field for bots: people never see it or fill it in. */}
+      <div aria-hidden className="absolute -left-[9999px]">
+        <label>
+          Website
+          <input
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </label>
+      </div>
+
       <p aria-live="polite" className="mt-3 min-h-5 text-sm">
         {status === "done" && (
           <span className="text-emerald-700">
             {t(["Thanks, you’re on the list.", "Merci, vous êtes inscrit."])}
           </span>
         )}
-        {status === "error" && (
+        {status === "invalid" && (
           <span className="text-coral-500">
             {t([
               "That email doesn’t look right. Please check it and try again.",
               "Cet e-mail ne semble pas valide. Vérifiez-le et réessayez.",
+            ])}
+          </span>
+        )}
+        {status === "busy" && (
+          <span className="text-coral-500">
+            {t(["Too many tries. Please wait a while.", "Trop d’essais. Patientez un moment."])}
+          </span>
+        )}
+        {status === "error" && (
+          <span className="text-coral-500">
+            {t([
+              "Something went wrong on my side. Please try again later.",
+              "Un problème est survenu de mon côté. Réessayez plus tard.",
             ])}
           </span>
         )}
